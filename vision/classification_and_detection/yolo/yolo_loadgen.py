@@ -65,8 +65,10 @@ class Runner:
 
             # low confidence threshold set to capture enough detection for
             # valid mAP for accuracy runs
+            # pin iou and max_det, whose Ultralytics defaults changed in
+            # 8.4.208 (iou 0.7 to 0.5) and 8.4.228 (max_det 300 to 1000)
             results = self.model.predict(
-                img_path, conf=0.001, verbose=False)[0]
+                img_path, conf=0.001, iou=0.7, max_det=300, verbose=False)[0]
 
             h, w = results.orig_shape
             response_payload = b""
